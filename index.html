@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Rohan Mahajan — Electronics Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg:        #0f1117;
+    --bg2:       #161b24;
+    --bg3:       #1c2333;
+    --border:    rgba(255,255,255,0.07);
+    --accent:    #4fffb0;
+    --accent2:   #00c9ff;
+    --text1:     #f0f4f8;
+    --text2:     #8fa3b1;
+    --text3:     #556877;
+    --radius:    12px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text1);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: rgba(15,17,23,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1080px; margin: 0 auto;
+    padding: 0 32px;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 18px;
+    color: var(--text1);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 4px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text2);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav-links a:hover { color: var(--text1); background: rgba(255,255,255,0.05); }
+  .nav-cta {
+    font-size: 13px !important;
+    color: var(--accent) !important;
+    border: 1px solid rgba(79,255,176,0.35) !important;
+  }
+  .nav-cta:hover { background: rgba(79,255,176,0.08) !important; }
+  .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+  .hamburger span {
+    display: block; width: 22px; height: 1.5px;
+    background: var(--text1); margin: 5px 0;
+    transition: all 0.3s;
+  }
+
+  /* ─── WRAPPER ─── */
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+
+  /* ─── SECTION BASICS ─── */
+  section { padding: 96px 0; }
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before {
+    content: ''; display: inline-block;
+    width: 24px; height: 1px; background: var(--accent);
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700; color: var(--text1);
+    margin-bottom: 48px; letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* ─── HERO ─── */
+  #home {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding-top: 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(0,201,255,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 70%, rgba(79,255,176,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  /* Dot grid */
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 500; color: var(--accent);
+    background: rgba(79,255,176,0.08);
+    border: 1px solid rgba(79,255,176,0.2);
+    padding: 6px 16px; border-radius: 100px;
+    margin-bottom: 28px;
+    letter-spacing: 0.3px;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--accent); border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.4; transform: scale(0.7); }
+  }
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(44px, 7vw, 80px);
+    font-weight: 800; line-height: 1.0;
+    letter-spacing: -2px; color: var(--text1);
+    margin-bottom: 8px;
+  }
+  .hero-name .line2 {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+  }
+  .hero-tagline {
+    font-size: 18px; font-weight: 400;
+    color: var(--accent2); margin-bottom: 24px;
+    letter-spacing: 0.2px;
+  }
+  .hero-bio {
+    font-size: 16px; color: var(--text2);
+    max-width: 520px; line-height: 1.8;
+    margin-bottom: 40px;
+  }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 28px; border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+    border: none; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0a1208;
+  }
+  .btn-primary:hover { background: #3ae8a0; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text1);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.15); }
+  .hero-stats {
+    display: flex; gap: 48px;
+    margin-top: 56px; padding-top: 48px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px; font-weight: 800;
+    color: var(--text1); letter-spacing: -1px;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 13px; color: var(--text3); margin-top: 2px; }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--bg); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 64px; align-items: start;
+  }
+  .about-text { color: var(--text2); font-size: 16px; line-height: 1.8; }
+  .about-text p + p { margin-top: 16px; }
+  .about-cards { display: flex; flex-direction: column; gap: 16px; }
+  .about-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    display: flex; gap: 18px; align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+  .about-card:hover { border-color: rgba(79,255,176,0.25); }
+  .about-card-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: rgba(79,255,176,0.08);
+    border: 1px solid rgba(79,255,176,0.2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-card-icon svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 1.8; }
+  .about-card-title { font-weight: 600; color: var(--text1); margin-bottom: 2px; font-size: 14px; }
+  .about-card-desc { font-size: 13px; color: var(--text2); line-height: 1.5; }
+
+  /* ─── SKILLS ─── */
+  #skills { background: var(--bg2); }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .skill-block {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .skill-block-title {
+    font-size: 12px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .skill-block-title::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, rgba(79,255,176,0.3), transparent);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skill-tag {
+    font-size: 13px; font-weight: 500;
+    padding: 7px 16px; border-radius: 6px;
+    border: 1px solid var(--border);
+    color: var(--text1);
+    background: rgba(255,255,255,0.03);
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .skill-tag:hover { border-color: rgba(79,255,176,0.4); color: var(--accent); background: rgba(79,255,176,0.05); }
+  .skill-tag.soft { border-color: rgba(0,201,255,0.2); color: var(--accent2); background: rgba(0,201,255,0.05); }
+  .skill-tag.soft:hover { border-color: rgba(0,201,255,0.5); }
+
+  /* ─── PROJECTS ─── */
+  #projects { background: var(--bg); }
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+  .project-card:hover { border-color: rgba(79,255,176,0.3); transform: translateY(-4px); }
+  .project-visual {
+    height: 180px;
+    background: var(--bg3);
+    display: flex; align-items: center; justify-content: center;
+    border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .project-visual svg { width: 80px; height: 80px; opacity: 0.8; }
+  .project-visual-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(79,255,176,0.08) 0%, transparent 70%);
+  }
+  .project-body { padding: 24px; }
+  .project-number { font-size: 11px; letter-spacing: 2px; color: var(--text3); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; }
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--text1); margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .project-desc { font-size: 14px; color: var(--text2); line-height: 1.7; margin-bottom: 18px; }
+  .project-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
+    padding: 4px 12px; border-radius: 4px;
+    background: rgba(79,255,176,0.08);
+    color: var(--accent);
+    border: 1px solid rgba(79,255,176,0.2);
+    text-transform: uppercase;
+  }
+
+  /* ─── ACHIEVEMENTS ─── */
+  #achievements { background: var(--bg2); }
+  .ach-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .ach-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    display: flex; gap: 18px; align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+  .ach-card:hover { border-color: rgba(79,255,176,0.2); }
+  .ach-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: rgba(79,255,176,0.08);
+    border: 1px solid rgba(79,255,176,0.15);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .ach-title { font-weight: 600; color: var(--text1); margin-bottom: 4px; font-size: 15px; }
+  .ach-desc { font-size: 13px; color: var(--text2); line-height: 1.5; }
+
+  /* ─── GOAL ─── */
+  #goal { background: var(--bg); }
+  .goal-card {
+    background: var(--bg2);
+    border: 1px solid rgba(79,255,176,0.2);
+    border-radius: var(--radius);
+    padding: 48px;
+    position: relative; overflow: hidden;
+  }
+  .goal-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2), transparent);
+  }
+  .goal-card::after {
+    content: '';
+    position: absolute; top: 0; right: 0; bottom: 0;
+    width: 300px;
+    background: radial-gradient(ellipse at right center, rgba(79,255,176,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .goal-text {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-weight: 600; color: var(--text1);
+    line-height: 1.6; max-width: 680px;
+  }
+  .goal-text em { color: var(--accent); font-style: normal; }
+  .goal-bullets {
+    margin-top: 28px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .goal-bullet {
+    display: flex; gap: 12px; align-items: center;
+    font-size: 14px; color: var(--text2);
+  }
+  .goal-bullet::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--accent); border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--bg2); }
+  .contact-row {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .contact-card {
+    flex: 1; min-width: 240px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 30px;
+    display: flex; gap: 18px; align-items: center;
+    transition: border-color 0.2s, transform 0.2s;
+    text-decoration: none;
+  }
+  .contact-card:hover { border-color: rgba(79,255,176,0.3); transform: translateY(-2px); }
+  .contact-card-icon {
+    width: 46px; height: 46px; flex-shrink: 0;
+    background: rgba(79,255,176,0.08);
+    border: 1px solid rgba(79,255,176,0.2);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .contact-card-icon svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 1.8; }
+  .contact-card-label { font-size: 11px; letter-spacing: 1.5px; color: var(--text3); text-transform: uppercase; font-weight: 600; margin-bottom: 4px; }
+  .contact-card-val { font-size: 15px; font-weight: 500; color: var(--text1); }
+  .contact-note {
+    font-size: 14px; color: var(--text3); text-align: center;
+    margin-top: 8px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 32px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 15px;
+    color: var(--text1);
+  }
+  .footer-name span { color: var(--accent); }
+  .footer-copy { font-size: 13px; color: var(--text3); }
+
+  /* ─── MOBILE NAV ─── */
+  @media (max-width: 760px) {
+    .hamburger { display: block; }
+    .nav-links {
+      display: none;
+      position: absolute; top: 60px; left: 0; right: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-direction: column; padding: 16px 24px;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 10px 0; border-radius: 0; }
+    .about-grid,
+    .skills-grid,
+    .projects-grid,
+    .ach-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 28px; }
+    .wrap { padding: 0 20px; }
+    section { padding: 64px 0; }
+    .goal-card { padding: 32px 24px; }
+    footer { flex-direction: column; text-align: center; }
+  }
+
+  /* ─── FADE-IN ON SCROLL ─── */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">RM<span>.</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Available for Opportunities</div>
+      <h1 class="hero-name">
+        Rohan<br>
+        <span class="line2">Mahajan</span>
+      </h1>
+      <p class="hero-tagline">Electronics Engineering Student &nbsp;|&nbsp; Hardware Enthusiast</p>
+      <p class="hero-bio">
+        Motivated Electronics Engineering student seeking opportunities to apply fundamental knowledge of circuits and hardware systems while continuously developing technical and problem-solving skills.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          View Projects
+        </a>
+        <a href="#contact" class="btn btn-ghost">Contact Me</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">2<span>+</span></div>
+          <div class="stat-label">Hardware Projects</div>
+        </div>
+        <div>
+          <div class="stat-num">4<span>+</span></div>
+          <div class="stat-label">Certifications</div>
+        </div>
+        <div>
+          <div class="stat-num">6<span>+</span></div>
+          <div class="stat-label">Technical Skills</div>
+        </div>
+        <div>
+          <div class="stat-num">2029</div>
+          <div class="stat-label">Expected Graduation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="wrap">
+    <div class="section-label reveal">About Me</div>
+    <h2 class="section-title reveal">Background &amp; Interests</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a first-year B.Tech student specializing in Electronics and Telecommunication Engineering (ENTC) at MIT Academy of Engineering, Alandi, Pune — one of Maharashtra's leading technical institutions.</p>
+        <p>As a fresher, I'm passionate about building a strong foundation in core electronics, embedded systems, and hardware design. I believe in learning by doing — working with real circuits and hardware components is where I thrive.</p>
+        <p>My long-term goal is to contribute to the electronics industry in a meaningful way, either through private-sector innovation or public-sector engineering roles.</p>
+      </div>
+      <div class="about-cards">
+        <div class="about-card reveal reveal-delay-1">
+          <div class="about-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div>
+            <div class="about-card-title">B.Tech ENTC — First Year</div>
+            <div class="about-card-desc">MIT Academy of Engineering, Alandi, Pune. Expected Graduation: 2029.</div>
+          </div>
+        </div>
+        <div class="about-card reveal reveal-delay-2">
+          <div class="about-card-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+          </div>
+          <div>
+            <div class="about-card-title">Status: Fresher</div>
+            <div class="about-card-desc">Actively seeking internships and entry-level opportunities in core electronics and hardware engineering.</div>
+          </div>
+        </div>
+        <div class="about-card reveal reveal-delay-3">
+          <div class="about-card-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14M15.54 8.46a5 5 0 010 7.08M8.46 8.46a5 5 0 000 7.08"/></svg>
+          </div>
+          <div>
+            <div class="about-card-title">Core Interests</div>
+            <div class="about-card-desc">Electronics circuits, PCB design, embedded systems, Arduino, hardware prototyping.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<!-- ─── SKILLS ─── -->
+<section id="skills">
+  <div class="wrap">
+    <div class="section-label reveal">Capabilities</div>
+    <h2 class="section-title reveal">Skills &amp; Tools</h2>
+    <div class="skills-grid">
+      <div class="skill-block reveal reveal-delay-1">
+        <div class="skill-block-title">Technical Skills</div>
+        <div class="skill-tags">
+          <span class="skill-tag">C</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">Arduino IDE</span>
+          <span class="skill-tag">PCB Design</span>
+          <span class="skill-tag">KiCad</span>
+        </div>
+      </div>
+      <div class="skill-block reveal reveal-delay-2">
+        <div class="skill-block-title">Soft Skills</div>
+        <div class="skill-tags">
+          <span class="skill-tag soft">Communication</span>
+          <span class="skill-tag soft">Teamwork</span>
+          <span class="skill-tag soft">Problem Solving</span>
+          <span class="skill-tag soft">Time Management</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<!-- ─── PROJECTS ─── -->
+<section id="projects">
+  <div class="wrap">
+    <div class="section-label reveal">Builds</div>
+    <h2 class="section-title reveal">Projects</h2>
+    <div class="projects-grid">
+
+      <!-- Project 1 -->
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-visual">
+          <div class="project-visual-bg"></div>
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#4fffb0" stroke-width="1.5">
+            <circle cx="40" cy="40" r="28" stroke="rgba(79,255,176,0.2)"/>
+            <circle cx="40" cy="40" r="16"/>
+            <circle cx="40" cy="40" r="4" fill="#4fffb0" stroke="none"/>
+            <line x1="40" y1="12" x2="40" y2="4"/>
+            <line x1="62" y1="28" x2="70" y2="20"/>
+            <line x1="68" y1="40" x2="76" y2="40"/>
+            <line x1="62" y1="52" x2="70" y2="60"/>
+            <line x1="40" y1="68" x2="40" y2="76"/>
+            <line x1="18" y1="52" x2="10" y2="60"/>
+            <line x1="12" y1="40" x2="4" y2="40"/>
+            <line x1="18" y1="28" x2="10" y2="20"/>
+            <line x1="28" y1="24" x2="40" y2="40" stroke="#00c9ff"/>
+            <line x1="52" y1="24" x2="40" y2="40" stroke="#00c9ff"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-number">Project / 01</div>
+          <div class="project-title">Smart Headlight System</div>
+          <p class="project-desc">An automatic headlight control system built with Arduino UNO and LDR sensor. Detects ambient light conditions and adjusts headlight intensity accordingly — enabling smarter, safer driving in varying light conditions.</p>
+          <div class="project-chips">
+            <span class="chip">Arduino</span>
+            <span class="chip">LDR Sensor</span>
+            <span class="chip">Relay Module</span>
+            <span class="chip">C++</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-visual">
+          <div class="project-visual-bg" style="background: radial-gradient(ellipse at center, rgba(0,201,255,0.08) 0%, transparent 70%);"></div>
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#00c9ff" stroke-width="1.5">
+            <rect x="28" y="28" width="24" height="24" rx="3"/>
+            <line x1="40" y1="12" x2="40" y2="28"/>
+            <line x1="40" y1="52" x2="40" y2="68"/>
+            <line x1="12" y1="40" x2="28" y2="40"/>
+            <line x1="52" y1="40" x2="68" y2="40"/>
+            <path d="M56 24 Q64 16 72 12" stroke-dasharray="3 2" opacity="0.5"/>
+            <path d="M60 28 Q68 20 74 16" stroke-dasharray="3 2" opacity="0.3"/>
+            <path d="M64 32 Q70 24 76 20" stroke-dasharray="3 2" opacity="0.2"/>
+            <circle cx="40" cy="40" r="5" fill="#00c9ff" stroke="none" opacity="0.6"/>
+            <text x="33" y="43" font-size="8" fill="#00c9ff" font-family="monospace">555</text>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-number">Project / 02</div>
+          <div class="project-title">Mosquito Repellent System</div>
+          <p class="project-desc">A hardware-based ultrasonic mosquito repellent using a 555 timer IC to generate 40kHz frequency signals through a piezo transducer. Chemical-free, low-cost, and eco-friendly pest control through electronics.</p>
+          <div class="project-chips">
+            <span class="chip">555 Timer IC</span>
+            <span class="chip">Piezo Buzzer</span>
+            <span class="chip">PCB Design</span>
+            <span class="chip">KiCad</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<!-- ─── ACHIEVEMENTS ─── -->
+<section id="achievements">
+  <div class="wrap">
+    <div class="section-label reveal">Recognition</div>
+    <h2 class="section-title reveal">Achievements &amp; Certifications</h2>
+    <div class="ach-grid">
+      <div class="ach-card reveal reveal-delay-1">
+        <div class="ach-icon">🌐</div>
+        <div>
+          <div class="ach-title">CISCO Certification</div>
+          <div class="ach-desc">Completed Cisco Networking Academy's online program covering networking fundamentals and technology essentials.</div>
+        </div>
+      </div>
+      <div class="ach-card reveal reveal-delay-2">
+        <div class="ach-icon">💼</div>
+        <div>
+          <div class="ach-title">NASSCOM Certification</div>
+          <div class="ach-desc">Industry-recognized certification from NASSCOM's FutureSkills initiative in technology and digital skills.</div>
+        </div>
+      </div>
+      <div class="ach-card reveal reveal-delay-1">
+        <div class="ach-icon">🏆</div>
+        <div>
+          <div class="ach-title">Workshop Certificates</div>
+          <div class="ach-desc">Multiple workshop certificates earned at MIT Academy of Engineering, covering hardware and embedded systems topics.</div>
+        </div>
+      </div>
+      <div class="ach-card reveal reveal-delay-2">
+        <div class="ach-icon">⚡</div>
+        <div>
+          <div class="ach-title">Technical Participation</div>
+          <div class="ach-desc">Actively participated in academic and technical events and activities during engineering coursework.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<!-- ─── GOAL ─── -->
+<section id="goal">
+  <div class="wrap">
+    <div class="section-label reveal">Objective</div>
+    <h2 class="section-title reveal">Career Goal</h2>
+    <div class="goal-card reveal">
+      <p class="goal-text">
+        Aspiring to build a career in <em>core electronics</em> with a focus on <em>hardware engineering</em> — from PCB design and embedded systems to circuit prototyping and product development.
+      </p>
+      <div class="goal-bullets">
+        <div class="goal-bullet">Targeting roles in hardware design, embedded systems, and electronics R&amp;D in the private sector.</div>
+        <div class="goal-bullet">Open to government engineering positions through PSU and public-sector examinations.</div>
+        <div class="goal-bullet">Committed to continuous learning and building real-world hardware expertise throughout B.Tech.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-label reveal">Get In Touch</div>
+    <h2 class="section-title reveal">Contact</h2>
+    <div class="contact-row">
+      <a href="mailto:rohanmahajan291@gmail.com" class="contact-card reveal reveal-delay-1">
+        <div class="contact-card-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+        </div>
+        <div>
+          <div class="contact-card-label">Email</div>
+          <div class="contact-card-val">rohanmahajan291@gmail.com</div>
+        </div>
+      </a>
+      <a href="tel:+919322932735" class="contact-card reveal reveal-delay-2">
+        <div class="contact-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.11 12 19.79 19.79 0 012.05 3.4 2 2 0 014.03 1h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <div>
+          <div class="contact-card-label">Phone</div>
+          <div class="contact-card-val">+91 93229 32735</div>
+        </div>
+      </a>
+    </div>
+    <p class="contact-note">Based in Pune, Maharashtra, India &nbsp;·&nbsp; Open to remote and on-site opportunities</p>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-name">Rohan <span>Mahajan</span></div>
+  <div class="footer-copy">B.Tech ENTC · MIT AOE Pune · 2025</div>
+</footer>
+
+<script>
+  // Hamburger toggle
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Hero instant reveal
+  document.querySelectorAll('.hero-content > *').forEach((el, i) => {
+    el.style.opacity = 0;
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    el.style.transitionDelay = (i * 0.1) + 's';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      el.style.opacity = 1; el.style.transform = 'none';
+    }));
+  });
+</script>
+</body>
+  </html>
